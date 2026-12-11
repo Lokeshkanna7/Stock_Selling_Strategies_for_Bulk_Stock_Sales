@@ -1,61 +1,37 @@
-The notebook `Stock_selling_strategies.ipynb` contains a mix of data processing, visualization, and machine learning tasks focused on stock price analysis. Here's a structured overview based on your notebook content that can be used for the README file for your GitHub repository:
+# Stock Selling Strategies — Exploratory Market Analytics
 
----
+A notebook-based exploration of NVIDIA historical price and volume data, with statistical features, clustering and supervised learning. Includes a Power BI visualization artifact.
 
-# Stock Selling Strategies Analysis
+## Workflow
 
-This Jupyter notebook is dedicated to exploring various stock selling strategies through comprehensive data analysis, feature engineering, and machine learning. The notebook is structured in two main parts: Big Data Processing and Machine Learning.
-
-## Part 1: Big Data Processing
-This section focuses on preparing and exploring the dataset to make it suitable for machine learning models.
-
-### Task 1: Data Cleaning and Exploration
-- Load the dataset and explore its metadata.
-- Clean the dataset by checking and imputing missing values.
-- Convert date formats and compute basic statistics for each numerical feature.
-- Visualize the closing prices over time using Matplotlib.
-
-### Task 2: Feature Engineering
-- Compute daily returns and moving averages.
-- Normalize trading volumes using Min-Max Scaling.
-- Analyze and visualize new features.
-
-### Task 3: Data Visualization
-- Create histograms, boxplots, and correlation heatmaps to understand the data distributions and relationships.
-
-## Part 2: Machine Learning
-This section applies various machine learning techniques to predict stock price movements and classify trends.
-
-### Task 1: Clustering with KMeans
-- Use the elbow method to determine the optimal number of clusters.
-- Interpret clusters to gain insights into stock price behaviors.
-
-### Task 2: Other Machine Learning Methods
-- Implement Linear Regression, Logistic Regression, and Naive Bayes for price prediction and trend analysis.
-- Use k-Nearest Neighbors (k-NN) for trend classification.
-- Additional algorithms like RandomForest Regressor and SVM are used for bonus points.
-
-## Installation
-```bash
-pip install numpy pandas matplotlib seaborn scikit-learn tensorflow
+```mermaid
+flowchart TD
+ A[NVDA CSV] --> B[Cleaning and feature preparation]
+ B --> C[Daily returns and normalized volume]
+ C --> D[Exploratory plots]
+ C --> E[K-means clustering]
+ C --> F[Train test split and scaling]
+ F --> G[Regression and classification]
+ G --> H[Evaluation metrics]
+ D --> I[Visual analysis]
 ```
 
-## Usage
-Ensure you have Jupyter Notebook installed and run:
-```bash
-jupyter notebook Stock_selling_strategies.ipynb
-```
+## Methods
 
-## Contributing
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+The notebook includes K-means with elbow analysis, linear and logistic regression, k-nearest neighbors, Random Forest regression and evaluation using accuracy, confusion matrices, MSE and R². Additional imports include TensorFlow and SVM; imports alone do not establish completed experiments.
 
-## License
-[MIT](https://choosealicense.com/licenses/mit/)
+## Files
 
----
-```
-This README includes installation instructions, a brief description of each part of the notebook, and general repository information which can be edited further as per your specific GitHub project needs.
-```
-![Stock Trends Page](Nvidia_Stock_portfolio.png)
+- Stock_selling_strategies.ipynb — analytical notebook.
+- Nvidia_Stock_portfolio.pbix — Power BI report.
+- Nvidia_Stock_portfolio.png — existing report image.
 
+![Existing Power BI report](Nvidia_Stock_portfolio.png)
 
+## Reproduction
+
+Install Jupyter, NumPy, pandas, matplotlib, seaborn, scikit-learn and TensorFlow in an isolated environment. Supply the required historical NVDA CSV and replace the notebook's machine-specific input path. Execute the notebook in order.
+
+## Limitations
+
+The notebook uses randomized train/test splitting in multiple experiments, which is unsuitable for establishing forward-looking financial performance without further temporal validation. Feature leakage, transaction costs, slippage and execution constraints need review. No profitable selling strategy or trading returns are established here. Results were not rerun. This is educational analysis, not investment advice.
